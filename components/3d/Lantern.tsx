@@ -15,12 +15,12 @@ export function Lantern({ data }: LanternProps) {
   const { position, speed } = data;
 
   useFrame((state, delta) => {
-    if (meshRef.current) {
+    if (meshRef.current && meshRef.current.visible) {
       meshRef.current.position.y += speed * delta;
 
-      // Reset position if it goes too high
-      if (meshRef.current.position.y > 20) {
-        meshRef.current.position.y = -20;
+      // Hide if it goes too high (off-screen)
+      if (meshRef.current.position.y > 25) {
+        meshRef.current.visible = false;
       }
     }
   });
